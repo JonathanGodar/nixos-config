@@ -80,7 +80,7 @@ in
                 endpoint = "ngodag.com:32232";
                 # endpoint = "192.168.1.32:32232"; # Denna fungerar
                 # endpoint = "${meta.homeNetworkUrl}:32232";
-                # persistentKeepalive = 10;
+                persistentKeepalive = 10;
               }
             ];
           };

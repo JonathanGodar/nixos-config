@@ -24,10 +24,10 @@ in
             listenPort = 32232;
 
             peers = [
-              # {
-              #   publicKey = meta.hosts.faccun.wgPublicKey;
-              #   allowedIPs = [ "10.100.0.2/32" ];
-              # }
+              {
+                publicKey = meta.hosts.faccun.wgPublicKey;
+                allowedIPs = [ "10.100.0.2/32" ];
+              }
               {
                 publicKey = meta.hosts.wax9.wgPublicKey;
                 allowedIPs = [ "10.100.0.3/32" ];
@@ -77,7 +77,7 @@ in
                   "10.100.0.0/24"
                 ];
 
-                endpoint = "ngodag.com:32232";
+                endpoint = "wg.${meta.homeNetworkUrl}:32232";
                 # endpoint = "192.168.1.32:32232"; # Denna fungerar
                 # endpoint = "${meta.homeNetworkUrl}:32232";
                 persistentKeepalive = 10;

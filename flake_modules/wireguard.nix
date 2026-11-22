@@ -71,15 +71,16 @@ in
 
             peers = [
               {
-                publicKey = meta.hosts.faccun.wgPublicKey;
+                publicKey = meta.hosts.rpi4.wgPublicKey;
 
                 allowedIPs = [
                   "10.100.0.0/24"
                 ];
 
-                endpoint = "192.168.1.83:32232";
+                endpoint = "ngodag.com:32232";
+                # endpoint = "192.168.1.32:32232"; # Denna fungerar
                 # endpoint = "${meta.homeNetworkUrl}:32232";
-                # persistentKeepalive = 10;
+                persistentKeepalive = 10;
               }
             ];
           };

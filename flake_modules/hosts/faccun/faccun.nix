@@ -43,8 +43,8 @@
 
               wakeonlan
 
-              wireguard_server
-              # wireguard_client
+              # wireguard_server
+              wireguard_client
 
               # firefly
               # actual_budget_vm

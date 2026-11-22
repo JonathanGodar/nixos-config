@@ -20,6 +20,7 @@ in
   flake = { pkgs, ... }: {
     meta.hosts.rpi4 = {
       wgPublicKey = "VFltFcvkDZrEfa/M2Gt6+eKvJryNUYhpCBvuIljlOAw=";
+      wgIp = "10.100.0.1";
     };
 
     nixosConfigurations.rpi4 = inputs.nixpkgs.lib.nixosSystem {
@@ -59,6 +60,7 @@ in
           backup_drive
 
           wireguard_server
+          dnsmasq
         ];
 
         networking.hostName = "rpi4";

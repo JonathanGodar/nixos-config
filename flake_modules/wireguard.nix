@@ -78,8 +78,8 @@ in
                 ];
 
                 endpoint = "wg.${meta.homeNetworkUrl}:32232";
-                # endpoint = "192.168.1.32:32232"; # Denna fungerar
-                # endpoint = "${meta.homeNetworkUrl}:32232";
+                # The wg. is so that we can set up a split dns because my router did not want to handle the vpn when both devices was on the same lan
+                # therefore I had to setup a DNS server which my router points which resolves wg.<home> to the LAN ip of the peer. Its not 02:40, but totally worth it if it is working correctly.
                 persistentKeepalive = 10;
               }
             ];

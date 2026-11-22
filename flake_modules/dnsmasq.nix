@@ -1,3 +1,7 @@
+{ self, ... }:
+let
+  inherit (self) meta;
+in
 {
   flake.modules.nixos.dnsmasq = {
     services.dnsmasq = {
@@ -17,7 +21,8 @@
         ];
 
         address = [
-          "/wg.ngodag.com/192.168.1.32"
+          # TODO fix so that this is not hard coded
+          "/wg.${meta.homeNetworkUrl}/192.168.1.32"
         ];
       };
     };

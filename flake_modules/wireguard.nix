@@ -10,7 +10,6 @@ in
       let
         hostName = config.networking.hostName;
       in
-
       {
         # TODO set netowrking refresh thing so that the dns name resolution is periodically updated!
         # Set this in laptop and desktop config!
@@ -21,7 +20,7 @@ in
           interfaces.wg0 = {
             ips = [ "10.100.0.1/24" ]; # Have last byte for subnet
             privateKeyFile = config.age.secrets."wg_${hostName}_pk".path;
-            listenPort = 32232;
+            listenPort = 1235;
 
             peers = [
               {
@@ -61,7 +60,7 @@ in
       in
       {
         age.secrets."wg_${hostName}_pk".file = ../secrets/wg_${hostName}_pk.age;
-        networking.firewall.checkReversePath = "loose";
+        networking.firewall.checkReversePath = false; # "none";
         boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = 2; # loose
 
         networking.wireguard = {
@@ -77,7 +76,7 @@ in
                   "10.100.0.0/24"
                 ];
 
-                endpoint = "wg.${meta.homeNetworkUrl}:32232";
+                endpoint = "${meta.homeNetworkUrl}:1235";
                 # The wg. is so that we can set up a split dns because my router did not want to handle the vpn when both devices was on the same lan
                 # therefore I had to setup a DNS server which my router points which resolves wg.<home> to the LAN ip of the peer. Its not 02:40, but totally worth it if it is working correctly.
                 persistentKeepalive = 10;

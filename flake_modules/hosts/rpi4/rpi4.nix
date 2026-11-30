@@ -63,6 +63,10 @@ in
           dnsmasq
         ];
 
+        networking.firewall.allowedUDPPorts = [
+          1235
+        ];
+
         networking.hostName = "rpi4";
         boot.kernelPackages = pkgs.linuxPackages;
 

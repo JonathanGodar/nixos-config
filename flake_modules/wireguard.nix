@@ -44,12 +44,12 @@ in
           1234
         ];
 
-        boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = 2; # loose
-        networking.firewall.checkReversePath = "loose";
-
-        networking.firewall.trustedInterfaces = [
-          "wg0"
-        ];
+        # boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = 2; # loose
+        # networking.firewall.checkReversePath = "loose";
+        #
+        # networking.firewall.trustedInterfaces = [
+        #   "wg0"
+        # ];
 
       };
 
@@ -60,8 +60,8 @@ in
       in
       {
         age.secrets."wg_${hostName}_pk".file = ../secrets/wg_${hostName}_pk.age;
-        networking.firewall.checkReversePath = false; # "none";
-        boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = 2; # loose
+        # networking.firewall.checkReversePath = false; # "none";
+        # boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = 2; # loose
 
         networking.wireguard = {
           interfaces.wg0 = {
@@ -84,14 +84,13 @@ in
             ];
           };
         };
-        networking.firewall.trustedInterfaces = [ "wg0" ];
 
-        networking.firewall.allowedUDPPorts = [
-          1234
-        ];
-        networking.firewall.allowedTCPPorts = [
-          1234
-        ];
+        # networking.firewall.allowedUDPPorts = [
+        #   1234
+        # ];
+        # networking.firewall.allowedTCPPorts = [
+        #   1234
+        # ];
       };
 
   };

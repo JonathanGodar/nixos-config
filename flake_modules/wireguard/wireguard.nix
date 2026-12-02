@@ -14,7 +14,7 @@ in
         # TODO set netowrking refresh thing so that the dns name resolution is periodically updated!
         # Set this in laptop and desktop config!
         # dynamicEndpointRefreshSeconds = 20;
-        age.secrets."wg_${hostName}_pk".file = ../secrets/wg_${hostName}_pk.age;
+        age.secrets."wg_${hostName}_pk".file = ../../secrets/wg_${hostName}_pk.age;
 
         networking.wireguard = {
           interfaces.wg0 = {

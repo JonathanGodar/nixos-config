@@ -1,5 +1,6 @@
 let
   # These are the HOST ssh keys, meaning the once located in /etc/ssh/ and not in ~/.ssh
+  # this seems like a verry interesting project: https://github.com/oddlama/agenix-rekey
   faccun = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHqMWOx4ppGP0zcHVJXuMxw+GN804CzvzXHftA91/AF7";
   wax9 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINRnCES1B9fj5XY/P5WLoF+OaQUu7e1/3yoK5r8TA0qP";
   rpi4 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6jR2ESCbWpoLj63C7CeBlrVFnlXhJXqQeK7hLNy5U/";

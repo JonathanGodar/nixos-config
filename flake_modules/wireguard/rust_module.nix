@@ -9,7 +9,7 @@
     }:
     {
       devShells.default = pkgs.mkShell {
-        name = "wowcool";
+        name = "wgman";
         packages = with pkgs; [
           cargo
           rustc
@@ -25,15 +25,10 @@
         cargoLock = {
           lockFile = ./Cargo.lock;
         };
-        # cargoHash = "sha256-9atn5qyBDy4P6iUoHFhg+TV6Ur71fiah4oTJbBMeEy4=";
 
         meta = {
-          description = "Fast line-oriented regex search tool, similar to ag and ack";
-          homepage = "https://github.com/BurntSushi/ripgrep";
-          # license = lib.licenses.unlicense;
-          maintainers = [ ];
+          description = "A rust project";
         };
-
       });
     };
 }

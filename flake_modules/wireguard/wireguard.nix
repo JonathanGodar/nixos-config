@@ -59,7 +59,7 @@ in
         hostName = config.networking.hostName;
       in
       {
-        age.secrets."wg_${hostName}_pk".file = ../secrets/wg_${hostName}_pk.age;
+        age.secrets."wg_${hostName}_pk".file = ../../secrets/wg_${hostName}_pk.age;
         # networking.firewall.checkReversePath = false; # "none";
         # boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = 2; # loose
 

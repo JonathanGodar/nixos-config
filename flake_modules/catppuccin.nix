@@ -64,7 +64,9 @@
           # waybar.enable = true;
           # yazi.enable = true;
           # zellij.enable = true;
+          #
 
+          firefox.enable = false;
           sioyek.enable = false;
           zsh-syntax-highlighting.enable = false;
           nvim.enable = false;

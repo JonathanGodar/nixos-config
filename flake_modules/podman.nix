@@ -11,9 +11,9 @@
         podman-compose
       ];
 
-      virtualisation.containers.registries.search = [
-        "docker.io"
-      ];
+      # virtualisation.containers.registries.search = [
+      #   "docker.io"
+      # ];
 
     };
 }

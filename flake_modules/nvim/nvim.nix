@@ -28,7 +28,7 @@
           viAlias = true;
           vimAlias = true;
 
-          withPython3 = true;
+          withPython3 = false;
           withRuby = false;
 
           # Thanks mistral for this - Required for molten nvim
@@ -78,7 +78,7 @@
             markdownlint-cli2
             marksman
 
-            zk
+            # zk
             lua
 
             # C/C++
@@ -105,7 +105,41 @@
 
           initLua =
             let
-              treesitter = pkgs.vimPlugins.nvim-treesitter.withAllGrammars;
+              treesitter =
+                # From https://nixos.wiki/wiki/Treesitter. To hopefully, improve evaluation sepeed
+                pkgs.vimPlugins.nvim-treesitter.withPlugins (
+                  p: with p; [
+                    c
+                    java
+                    nix
+                    go
+                    rust
+                    markdown
+                    javascript
+                    typescript
+                    lua
+                    matlab
+                    typst
+                    html
+                    json
+
+                    bash
+                    nu
+                    zsh
+                    yaml
+                    toml
+                    tsx
+                    regex
+                    python
+
+                    csv
+                    cpp
+                    bibtex
+                  ]
+                );
+
+              # pkgs.vimPlugins.nvim-treesitter.withAllGrammars;
+
               treesitterGrammars = pkgs.symlinkJoin {
                 name = "nvim-treesitter-grammars";
                 paths = treesitter.dependencies;

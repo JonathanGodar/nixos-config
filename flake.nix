@@ -3,11 +3,19 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    catppuccin.url = "github:catppuccin/nix";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    catppuccin = {
+      url = "github:catppuccin/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     vicinae-extensions = {
       url = "github:vicinaehq/extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
@@ -20,8 +28,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    import-tree.url = "github:denful/import-tree";
-    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree = {
+      url = "github:denful/import-tree";
+      # inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    flake-parts = {
+      # inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:hercules-ci/flake-parts";
+    };
 
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
@@ -30,8 +45,7 @@
       url = "github:microvm-nix/microvm.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    rnote-export.url = "github:JonathanGodar/rnote_export";
+    # rnote-export.url = "github:JonathanGodar/rnote_export";
   };
 
   outputs =

@@ -14,7 +14,12 @@ in
 
       services.caddy.virtualHosts = {
         ${meta.services.immich.url} = {
-          extraConfig = "reverse_proxy [::1]:${toString config.services.immich.port}";
+          extraConfig = ''
+            @external not remote_ip 10.100.0.1/24
+            abort @external
+
+            reverse_proxy [::1]:${toString config.services.immich.port}
+          '';
         };
       };
     };

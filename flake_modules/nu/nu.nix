@@ -9,6 +9,8 @@
 
       programs.nushell = {
         enable = true;
+
+        loadSessionVariables = true;
         configFile.source = ./config.nu;
         shellAliases = {
           lsa = "${lib.getExe pkgs.eza} -la";

@@ -22,7 +22,7 @@
             workstation
             upower
 
-            wireguard_client
+            # wireguard_client
 
             # openvpn
             wax9Hardware

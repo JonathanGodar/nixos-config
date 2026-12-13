@@ -10,6 +10,8 @@
           bluetooth
           inputs.agenix.nixosModules.default
           notifaj
+          # secrets
+          agenix_module
         ];
 
         programs = {

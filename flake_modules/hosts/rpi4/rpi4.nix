@@ -19,6 +19,8 @@ in
 {
   flake = { pkgs, ... }: {
     meta.hosts.rpi4 = {
+      # I think this is right...
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6jR2ESCbWpoLj63C7CeBlrVFnlXhJXqQeK7hLNy5U/";
       wgPublicKey = "VFltFcvkDZrEfa/M2Gt6+eKvJryNUYhpCBvuIljlOAw=";
       wgIp = "10.100.0.1";
     };

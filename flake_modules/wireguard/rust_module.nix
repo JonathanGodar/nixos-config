@@ -13,6 +13,8 @@
         packages = with pkgs; [
           cargo
           rustc
+          wireguard-tools
+          ragenix
         ];
       };
 

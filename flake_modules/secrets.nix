@@ -24,7 +24,10 @@ in
     modules.nixos.agenix_module = {
       age.secrets = builtins.listToAttrs (
         builtins.map (secret_path: {
-          name = builtins.substring (builtins.stringLength "secrets/") (-1) secret_path;
+          # I should really fix this so that i instead specify only the secret name in secret_rules and then add in the things, instead of removing them here.
+          name = lib.removeSuffix ".age" (
+            builtins.substring (builtins.stringLength "secrets/") (-1) secret_path
+          );
           value = {
             file = ./.. + "/${secret_path}";
             enable = lib.mkDefault false;

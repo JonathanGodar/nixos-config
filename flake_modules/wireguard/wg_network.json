@@ -7,5 +7,11 @@
       "domain": "ngodag.com",
       "port": 1235
     }
+  },
+  {
+    "hostname": "wax9",
+    "host_ip": "10.123.0.82",
+    "public_key": "lb4Hqgy+IAmLiVoSwqUsoFNS170s0aIetmcS3dOyZS4=",
+    "public_endpoint": null
   }
 ]

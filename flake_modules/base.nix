@@ -12,6 +12,7 @@
           notifaj
           # secrets
           agenix_module
+          wireguard
         ];
 
         programs = {

@@ -61,7 +61,7 @@ in
           backup
           backup_drive
 
-          wireguard_server
+          # wireguard_server
           dnsmasq
         ];
 

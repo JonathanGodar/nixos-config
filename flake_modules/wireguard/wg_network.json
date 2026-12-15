@@ -1,17 +1,15 @@
-[
-  {
-    "hostname": "rpi4",
-    "host_ip": "10.123.0.1",
-    "public_key": "eYMKfz5EYKE2vhhe9yi0pTgULN3GaLqBeXC2l/SU+lg=",
+{
+  "rpi4": {
+    "host_ip": "10.123.1.1",
+    "public_key": "vGrgPpVVV9k3umtrAwPQYX/RJ54ZP/Gb4tyRsL2phD0=",
     "public_endpoint": {
       "domain": "ngodag.com",
       "port": 1235
     }
   },
-  {
-    "hostname": "wax9",
-    "host_ip": "10.123.0.82",
-    "public_key": "lb4Hqgy+IAmLiVoSwqUsoFNS170s0aIetmcS3dOyZS4=",
+  "faccun": {
+    "host_ip": "10.123.1.83",
+    "public_key": "UJNxdeCX3CdMpAHIsfquqJWGFxbzIXKlLY9SvFHeEmo=",
     "public_endpoint": null
   }
-]
+}

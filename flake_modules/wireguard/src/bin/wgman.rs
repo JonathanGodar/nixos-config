@@ -1,4 +1,5 @@
 use std::{
+    collections::HashMap,
     fmt::Display,
     fs::File,
     io::Write,
@@ -40,9 +41,11 @@ impl FromStr for PublicEndpoint {
     }
 }
 
+type WgNetworkConfig = HashMap<String, WgNetworkEntry>;
+
 #[derive(Debug, Serialize, Deserialize, Clone)]
 struct WgNetworkEntry {
-    hostname: String,
+    // hostname: String,
     host_ip: Ipv4Addr,
     public_key: String,
 
@@ -123,13 +126,13 @@ fn get_pub_key(pk: &str) -> String {
 }
 
 // TODO Yea, yea should return error but i ccannot be bothered right now
-fn read_wg_network_file(file_path: &Path) -> Vec<WgNetworkEntry> {
+fn read_wg_network_file(file_path: &Path) -> WgNetworkConfig {
     let maybe_file = File::open(file_path).map_err(|e| e.kind());
 
-    let wg_hosts: Vec<WgNetworkEntry> = if let Ok(file) = maybe_file {
+    let wg_hosts: WgNetworkConfig = if let Ok(file) = maybe_file {
         serde_json::from_reader(file).unwrap()
     } else {
-        vec![]
+        HashMap::new()
     };
 
     return wg_hosts;
@@ -143,12 +146,12 @@ fn add_host(
 ) -> Option<(String, WgNetworkEntry)> {
     let mut wg_hosts = read_wg_network_file(&config.wg_config_file);
 
-    if wg_hosts.iter().find(|e| e.hostname == hostname).is_some() {
+    if wg_hosts.contains_key(&hostname) {
         panic!("Host \"{hostname}\" already exits, aborting.");
     }
 
     let host_ip = if let Some(host_ip) = maybe_host_ip {
-        if wg_hosts.iter().find(|ip| ip.host_ip == host_ip).is_some() {
+        if wg_hosts.values().find(|ip| ip.host_ip == host_ip).is_some() {
             println!("The host ip is already taken");
             return None;
         }
@@ -156,7 +159,7 @@ fn add_host(
         host_ip
     } else {
         let a = wg_hosts
-            .iter()
+            .values()
             .map(|a| a.host_ip)
             .max()
             .expect("No ips available in the host file, unable to auto select host ip");
@@ -168,14 +171,14 @@ fn add_host(
 
     let pk: String = run_command(Command::new("wg").arg("genkey")).trim().into();
     let public_key: String = get_pub_key(&pk).trim().into();
+
     let entry = WgNetworkEntry {
-        hostname,
         host_ip,
         public_key,
         public_endpoint: maybe_public_endpoint,
     };
 
-    wg_hosts.push(entry.clone());
+    wg_hosts.insert(hostname, entry.clone());
 
     serde_json::to_writer_pretty(File::create(&config.wg_config_file).unwrap(), &wg_hosts).unwrap();
 
@@ -205,12 +208,9 @@ fn main() {
 
             let hosts = read_wg_network_file(&cli.config.wg_config_file);
 
-            let hub = hosts
-                .into_iter()
-                .find(|a| a.public_endpoint.is_some())
-                .expect(
-                    "Cannot generate config since there is no node with public endpoint specified",
-                );
+            let hub = hosts.values().find(|a| a.public_endpoint.is_some()).expect(
+                "Cannot generate config since there is no node with public endpoint specified",
+            );
 
             let peers_str = if hub.host_ip != host_ip {
                 format!(

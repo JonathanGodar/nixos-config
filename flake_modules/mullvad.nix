@@ -7,6 +7,7 @@
     age.secrets.mullvad_account = {
       file = ../secrets/mullvad_account.age;
       path = "/etc/mullvad-vpn/account-history.json";
+      enable = true;
     };
 
     services.mullvad-vpn.enable = true;

@@ -29,8 +29,9 @@ in
       modules.nixos = {
         notifaj = {
           age.secrets.ntfy_password = {
-            file = ../secrets/ntfy_password.age;
+            # file = ../secrets/ntfy_password.age;
             mode = "0444";
+            enable = true;
           };
         };
 

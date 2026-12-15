@@ -47,15 +47,25 @@ in
         all = workstations ++ servers;
       in
       {
-        "secrets/wg_faccun_pk.age".publicKeys = [
-          self.meta.hosts.faccun.publicKey
-          # "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHqMWOx4ppGP0zcHVJXuMxw+GN804CzvzXHftA91/AF7"
-        ];
+
+        # builtins.map self;
+        # "secrets/wg_faccun_pk.age".publicKeys = [
+        #   self.meta.hosts.faccun.publicKey
+        #   # "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHqMWOx4ppGP0zcHVJXuMxw+GN804CzvzXHftA91/AF7"
+        # ];
 
         "secrets/namecheap_ddns_token.age".publicKeys = servers;
         "secrets/ntfy_password.age".publicKeys = all;
-        "mullvad_account.age".publicKeys = workstations;
+        "secrets/mullvad_account.age".publicKeys = workstations;
+      }
+      // builtins.listToAttrs (
+        map (x: {
+          name = "secrets/wg_${x}_pk.age";
+          value = {
+            publicKeys = [ self.meta.hosts.${x}.publicKey ];
+          };
+        }) (builtins.attrNames self.meta.hosts)
+      ); # // (
 
-      };
   };
 }

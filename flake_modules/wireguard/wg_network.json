@@ -1,0 +1,11 @@
+[
+  {
+    "hostname": "rpi4",
+    "host_ip": "10.123.0.1",
+    "public_key": "eYMKfz5EYKE2vhhe9yi0pTgULN3GaLqBeXC2l/SU+lg=",
+    "public_endpoint": {
+      "domain": "ngodag.com",
+      "port": 1235
+    }
+  }
+]

@@ -23,23 +23,12 @@ in
             interfaces.wg0 = {
               ips = [ "${hostCfg.host_ip}/24" ]; # Have last byte for subnet
               privateKeyFile = config.age.secrets."wg_${hostName}_pk".path;
-              listenPort = lib.mkIf (hostCfg ? public_endpoint) hostCfg.public_endpoint.port;
+              listenPort = lib.mkIf (hostCfg.public_endpoint != null) hostCfg.public_endpoint.port;
 
               peers = builtins.map (x: {
                 publicKey = x.public_key;
                 allowedIPs = [ "${x.host_ip}/32" ];
               }) (lib.attrValues wg_network);
-
-              #   [
-              #   {
-              #     publicKey = meta.hosts.faccun.wgPublicKey;
-              #     allowedIPs = [ "10.100.0.2/32" ];
-              #   }
-              #   {
-              #     publicKey = meta.hosts.wax9.wgPublicKey;
-              #     allowedIPs = [ "10.100.0.3/32" ];
-              #   }
-              # ];
             };
           };
 

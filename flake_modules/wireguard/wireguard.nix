@@ -28,6 +28,9 @@ in
               peers = builtins.map (x: {
                 publicKey = x.public_key;
                 allowedIPs = [ "${x.host_ip}/32" ];
+                endpoint = lib.mkIf (
+                  x.public_endpoint != null
+                ) "${x.public_endpoint.domain}:${builtins.toString x.public_endpoint.port}";
               }) (lib.attrValues wg_network);
             };
           };

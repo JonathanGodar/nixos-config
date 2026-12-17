@@ -35,10 +35,16 @@ in
             };
           };
 
+          # https://noogle.dev/f/lib/mapAttrs%27/
+          networking.hosts = lib.mapAttrs' (
+            hostName: hostCfg: lib.nameValuePair hostCfg.host_ip [ hostName ]
+          ) wg_network;
+
           networking.firewall.allowedUDPPorts = lib.mkIf isHub [
             hostCfg.public_endpoint.port
           ];
         };
+
       wireguard_server =
         { config, ... }:
         let

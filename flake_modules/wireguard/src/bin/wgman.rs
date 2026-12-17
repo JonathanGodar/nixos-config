@@ -208,25 +208,24 @@ fn main() {
 
             let hosts = read_wg_network_file(&cli.config.wg_config_file);
 
-            let hub = hosts.values().find(|a| a.public_endpoint.is_some()).expect(
-                "Cannot generate config since there is no node with public endpoint specified",
-            );
+            let hubs = hosts.values().filter(|a| a.public_endpoint.is_some());
 
-            let peers_str = if hub.host_ip != host_ip {
-                format!(
-                    "
+            let peers_str = hubs
+                .map(|hub| {
+                    format!(
+                        "
 [Peer]
 PublicKey = {}
 Endpoint = {}
-AllowedIPs = {}/24
+AllowedIPs = {}/32
                 ",
-                    hub.public_key,
-                    hub.public_endpoint.as_ref().unwrap(),
-                    hub.host_ip,
-                )
-            } else {
-                panic!("Generating config file for hub is not supported");
-            };
+                        hub.public_key,
+                        hub.public_endpoint.as_ref().unwrap(),
+                        hub.host_ip,
+                    )
+                })
+                .collect::<Vec<_>>()
+                .join("\n");
 
             println!(
                 "

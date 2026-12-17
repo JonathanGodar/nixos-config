@@ -11,6 +11,7 @@ in
         listen-address = [
           "127.0.0.1"
           "192.168.1.32"
+          "10.123.1.32"
         ];
         bind-interfaces = true;
 
@@ -22,7 +23,9 @@ in
 
         address = [
           # TODO fix so that this is not hard coded
-          "/wg.${meta.homeNetworkUrl}/192.168.1.32"
+          # "/${meta.homeNetworkUrl}/10.123.1.32"
+          "/immich.${meta.homeNetworkUrl}/10.123.1.32"
+          "/pass.${meta.homeNetworkUrl}/10.123.1.32"
         ];
       };
     };

@@ -15,7 +15,7 @@ in
       services.caddy.virtualHosts = {
         ${meta.services.immich.url} = {
           extraConfig = ''
-            @external not remote_ip 10.100.0.1/24
+            @external not remote_ip 10.123.1.0/24
             abort @external
 
             reverse_proxy [::1]:${toString config.services.immich.port}

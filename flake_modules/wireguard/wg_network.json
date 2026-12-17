@@ -1,14 +1,4 @@
 {
-  "rpi4": {
-    "host_ip": "10.123.1.1",
-    "public_key": "vGrgPpVVV9k3umtrAwPQYX/RJ54ZP/Gb4tyRsL2phD0=",
-    "public_endpoint": null
-  },
-  "wax9": {
-    "host_ip": "10.123.1.82",
-    "public_key": "H8522N2zeACFuzXVpAZadfbcBvfBFc3g1VIZ8o7tDFY=",
-    "public_endpoint": null
-  },
   "faccun": {
     "host_ip": "10.123.1.83",
     "public_key": "89qWJhY6bpknUlChJCZ14qU5R4xwWsGDI9C5ZZZ01ws=",
@@ -19,7 +9,20 @@
   },
   "jonathan_iphone": {
     "host_ip": "10.123.1.100",
-    "public_key": "a/MXZKQJDrNUXsXSHYwkxOYeTYUhynaz/N3DbBsE8AM=",
+    "public_key": "1dGE2K4zRjQH+cPE6d98HVjfRTHVP9jAAMzwxvWL5jg=",
+    "public_endpoint": null
+  },
+  "rpi4": {
+    "host_ip": "10.123.1.32",
+    "public_key": "vGrgPpVVV9k3umtrAwPQYX/RJ54ZP/Gb4tyRsL2phD0=",
+    "public_endpoint": {
+      "domain": "ngodag.com",
+      "port": 1235
+    }
+  },
+  "wax9": {
+    "host_ip": "10.123.1.82",
+    "public_key": "H8522N2zeACFuzXVpAZadfbcBvfBFc3g1VIZ8o7tDFY=",
     "public_endpoint": null
   }
 }

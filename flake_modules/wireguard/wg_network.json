@@ -1,4 +1,9 @@
 {
+  "ann_iphone": {
+    "host_ip": "10.123.1.101",
+    "public_key": "lEFVpKqxP4pFTPEA/felwwyxHzROzxeqf617li0RWA0=",
+    "public_endpoint": null
+  },
   "faccun": {
     "host_ip": "10.123.1.83",
     "public_key": "89qWJhY6bpknUlChJCZ14qU5R4xwWsGDI9C5ZZZ01ws=",

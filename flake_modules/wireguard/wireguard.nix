@@ -9,7 +9,12 @@ in
     in
     {
       wireguard =
-        { config, pkgs, ... }:
+        {
+          config,
+          pkgs,
+          lib,
+          ...
+        }:
         let
           hostName = config.networking.hostName;
           hostCfg = wg_network.${hostName};
@@ -43,6 +48,13 @@ in
           networking.firewall.allowedUDPPorts = lib.mkIf isHub [
             hostCfg.public_endpoint.port
           ];
+
+          networking.nat = lib.mkIf (config.networking.hostName == "rpi4") {
+            enable = true;
+            enableIPv6 = true;
+            externalInterface = "end0";
+            internalInterfaces = [ "wg0" ];
+          };
         };
 
       wireguard_server =
